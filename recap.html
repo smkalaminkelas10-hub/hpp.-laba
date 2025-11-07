@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap - Labaku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="mobile-frame">
+        <header class="app-header-gradient">
+            <div class="status-bar">
+                <!-- top-right status icons removed per request -->
+            </div>
+            <div class="header-main">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="brand-icon">
+                        <img src="assets/logo.png" alt="Logo Labaku" />
+                    </div>
+                    <div>
+                        <div class="app-title">Labaku</div>
+                        <div class="app-sub">Rekap</div>
+                    </div>
+                </div>
+                <div class="header-clock status-center" aria-hidden="true">
+                    <div id="centerTime">--:--</div>
+                    <div id="centerDate">-- -- ----</div>
+                </div>
+                <div class="profile-area">
+                    <div class="avatar"><i data-feather="user"></i></div>
+                    <div class="profile-info">
+                        <div class="profile-name">Toko Saya</div>
+                        <div class="profile-sub">Pemilik</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="screen-content">
+            <!-- Card Ringkasan -->
+            <div class="card balance-card">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div style="font-size:13px;opacity:0.85;margin-bottom:4px">Laba Bersih</div>
+                        <div class="balance-amount" id="recapProfit">Rp 0</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div style="font-size:13px;opacity:0.85;margin-bottom:4px">Periode</div>
+                        <div class="period-selector">
+                            <button class="period-btn active" id="periodToday">Hari Ini</button>
+                            <button class="period-btn" id="periodMonth">Bulan Ini</button>
+                            <button class="period-btn" id="periodCustom">
+                                <i data-feather="calendar" style="width:16px;height:16px"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" id="recapFrom">
+                        <input type="hidden" id="recapTo">
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <div class="summary-item">
+                        <div class="summary-label">Total Pemasukan</div>
+                        <div class="summary-value income" id="recapIncome">Rp 0</div>
+                        <div class="trend up">
+                            <i data-feather="trending-up"></i>
+                            <span>0%</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Pengeluaran</div>
+                        <div class="summary-value expense" id="recapExpense">Rp 0</div>
+                        <div class="trend down">
+                            <i data-feather="trending-down"></i>
+                            <span>0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Kategori -->
+            <div class="card">
+                <div class="table-header">
+                    <h3>Kategori Transaksi</h3>
+                    <button class="btn btn-icon" id="exportCsvBtn" title="Ekspor ke CSV">
+                        <i data-feather="download"></i>
+                    </button>
+                </div>
+                
+                <!-- Tabel Kategori Pemasukan -->
+                <div class="category-table">
+                    <div class="table-title">
+                        <i data-feather="trending-up" class="income-icon"></i>
+                        <span>Pemasukan</span>
+                    </div>
+                    <div class="table-content" id="incomeCategories">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tabel Kategori Pengeluaran -->
+                <div class="category-table">
+                    <div class="table-title">
+                        <i data-feather="trending-down" class="expense-icon"></i>
+                        <span>Pengeluaran</span>
+                    </div>
+                    <div class="table-content" id="expenseCategories">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Periode -->
+            <div class="modal-backdrop" id="periodModal" style="display: none;">
+                <div class="modal">
+                    <h3>Pilih Periode</h3>
+                    <div class="period-inputs">
+                        <input type="date" class="form-input" id="periodFromInput">
+                        <span>sampai</span>
+                        <input type="date" class="form-input" id="periodToInput">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="applyPeriod">Terapkan</button>
+                        <button class="btn" id="cancelPeriod">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions" id="quickActions" style="display:none">
+            <button class="quick-action-btn income" onclick="window.location.href='transaction-form.html?type=income'" title="Tambah Pemasukan">
+                <i data-feather="trending-up"></i>
+            </button>
+            <button class="quick-action-btn expense" onclick="window.location.href='transaction-form.html?type=expense'" title="Tambah Pengeluaran">
+                <i data-feather="trending-down"></i>
+            </button>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="transaction-form.html?type=income" class="nav-item" title="Tambah Pemasukan">
+                <span class="icon"><i data-feather="trending-up"></i></span>
+                <span class="label">Pemasukan</span>
+            </a>
+            <a href="transaction-form.html?type=expense" class="nav-item" title="Tambah Pengeluaran">
+                <span class="icon"><i data-feather="trending-down"></i></span>
+                <span class="label">Pengeluaran</span>
+            </a>
+            <a href="index.html" class="nav-item" title="Beranda">
+                <span class="icon"><i data-feather="layout"></i></span>
+                <span class="label">Beranda</span>
+            </a>
+            <a href="recap.html" class="nav-item active" title="Rekap">
+                <span class="icon"><i data-feather="pie-chart"></i></span>
+                <span class="label">Rekap</span>
+            </a>
+            <a href="profile.html" class="nav-item" title="Profil">
+                <span class="icon"><i data-feather="settings"></i></span>
+                <span class="label">Profil</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
